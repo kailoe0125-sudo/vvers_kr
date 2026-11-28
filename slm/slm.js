@@ -169,6 +169,11 @@
     if (page === 'story' && view === 'list') {
       for (i = 0; i < boards.length; i++) { var w = boards[i].closest('.section_wrap') || widgetOf(boards[i]); if (w && !w.contains(root)) w.classList.add('slm-hidden'); }
     }
+    if (page === 'shop') {
+      /* Shop is not open yet: keep only the "coming soon" block, hide the empty product list. */
+      var secs = document.querySelectorAll('.section_wrap');
+      for (i = 0; i < secs.length; i++) if (!secs[i].contains(root)) secs[i].classList.add('slm-hidden');
+    }
     if (page === 'kr' && view === 'post') {
       var keepers = [], mine = widgetOf(root);
       for (i = 0; i < boards.length; i++) { var bw = widgetOf(boards[i]); if (bw) keepers.push(bw); }
