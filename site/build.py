@@ -27,7 +27,11 @@ hero=hero.replace('<p class="label"><b>V_VERS</b> · Music Studio</p>','<div cla
 hero=hero.replace(' style="margin-top:24px"','').replace('href="#creators"','href="/services#creators"').replace('href="#studios"','href="/services#studios"')
 work=sec('work').replace('src="ori-poster.jpg"','src="https://kailoe0125-sudo.github.io/vvers_kr/studio/ori-poster.jpg"')
 work+='\n<div class="cta"><a class="btn primary" href="/WORKS">%s</a><a class="btn" href="/services">%s</a></div>'%(L('Listen to our work','作品を聴く','작업물 듣기'),L('Services and pricing','サービスと料金','서비스와 가격'))
-home='<section class="hero"><div class="wrap">%s</div></section>\n<section><div class="wrap">%s</div></section>\n%s'%(hero,work,closing('02'))
+tool='''<section class="closing"><div class="wrap"><div class="vrow">
+  <div class="head" style="margin:0"><p class="label"><b>02</b> · Tool</p><h2>V_VISUALIZER</h2><p class="lead">%s</p></div>
+  <div class="cta"><a class="btn" href="https://studio.vvers.com" target="_blank" rel="noopener">%s</a></div>
+</div></div></section>'''%(L('A web tool that turns your track into a visualizer video.','楽曲をビジュアライザー動画にするWebツールです。','곡을 비주얼라이저 영상으로 만들어 주는 웹 도구입니다.'),L('Open V_VISUALIZER','V_VISUALIZERを開く','V_VISUALIZER 열기'))
+home='<section class="hero"><div class="wrap">%s</div></section>\n<section><div class="wrap">%s</div></section>\n%s\n%s'%(hero,work,tool,closing('03'))
 
 # ---------- ABOUT
 why=re.search(r'(<div class="why">.*?</div>\s*</div>)\s*</div>\s*</section>',src,re.S)

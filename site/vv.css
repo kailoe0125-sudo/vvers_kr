@@ -144,7 +144,7 @@
 .vvx .license p{color:var(--soft);font-size:15px}
 
 /* buttons */
-.vvx .btn{white-space:normal;text-align:left;box-shadow:none;margin:0;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:inherit;font-weight:600;font-size:16px;line-height:1.4;padding:13px 22px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);cursor:pointer}
+.vvx .btn{letter-spacing:0;white-space:normal;text-align:left;box-shadow:none;margin:0;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:inherit;font-weight:600;font-size:16px;line-height:1.4;padding:13px 22px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);cursor:pointer}
 .vvx .btn:hover{border-color:var(--ink)}
 .vvx .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .vvx .btn.primary:hover{filter:brightness(1.08)}
