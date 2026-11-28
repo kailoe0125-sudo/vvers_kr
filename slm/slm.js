@@ -261,7 +261,17 @@
     }
   }
 
+  /* The footer icon still carries the old YouTube address: point it at the real channel. */
+  function fixOldLinks() {
+    var as = document.querySelectorAll('a[href*="youtube.com/@"]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href') || '';
+      if (h.indexOf('%EC%8A%A4%ED%83%80') >= 0 || h.indexOf('\uC2A4\uD0C0\uB77C\uC774\uD2B8') >= 0) as[i].setAttribute('href', 'https://www.youtube.com/@starlightmelody_official');
+    }
+  }
+
   function start() {
+    fixOldLinks();
     buildHeader();
     tidyNative();
     if (readId) { openReader(); return; }
