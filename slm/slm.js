@@ -212,7 +212,7 @@
     var src = isStory ? (qs.get('b') === 'kr' ? '/KR' : '/STORY') : '/NEWS';
     var back = isStory ? '/STORY' : '/NEWS';
     var box = document.createElement('div');
-    box.className = 'slm-reader';
+    box.className = 'slm-reader' + (src === '/KR' ? ' slm-reader-ko' : '');
     box.innerHTML = '<p class="slm-empty">' + T('読み込み中…', '불러오는 중…') + '</p>';
     root.appendChild(box);
     var postP = fetch(withPreview(src + '/?bmode=view&idx=' + readId + '&t=board')).then(function (r) { return r.ok ? r.text() : ''; });
