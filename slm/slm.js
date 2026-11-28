@@ -11,7 +11,11 @@
   var BASE = window.SLM_BASE || 'https://kailoe0125-sudo.github.io/vvers_kr/slm/';
   var V = '1';
   var KEY = 'slm_lang';
-  var page = root.getAttribute('data-page') || '';
+  var page = root.getAttribute('data-page') || 'auto';
+  if (page === 'auto') {
+    var seg = (location.pathname.split('/')[1] || 'home').toLowerCase();
+    page = { home: 'home', news: 'news', music: 'music', story: 'story', characters: 'characters', shop: 'shop', contact: 'contact', kr: 'kr' }[seg] || '';
+  }
   var html = document.documentElement;
   var qs;
   try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; } }; }
@@ -182,6 +186,7 @@
   function start() {
     placeSwitch();
     tidyNative();
+    if (!page) return;
     fetch(BASE + 'pages/' + page + '.html?v=' + V).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       if (t) { root.innerHTML = t; fillLists(); }
     }).catch(function () {});
