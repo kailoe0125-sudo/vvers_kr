@@ -3,17 +3,19 @@
   if(window.__vvxInit) return; window.__vvxInit=true;
   var LANGS=['en','ja','ko'], BASE='https://kailoe0125-sudo.github.io/vvers_kr/';
   function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-  function setLang(l){
+  var KEY='vvers_lang_pick';
+  // English is the default for every visitor. Another language shows only when the visitor picked it (button) or the link asks for it (?lang=).
+  function setLang(l,keep){
     all('.vvx').forEach(function(x){x.setAttribute('data-lang',l);x.setAttribute('lang',l);});
     all('.vvx .lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set')===l));});
-    try{localStorage.setItem('vvers_lang',l);}catch(e){}
+    if(keep){try{localStorage.setItem(KEY,l);}catch(e){}}
   }
   function start(){
     var q=new URLSearchParams(location.search).get('lang'), saved=null;
-    try{saved=localStorage.getItem('vvers_lang');}catch(e){}
-    var nl=(navigator.language||'').toLowerCase(), nav=nl.indexOf('ko')===0?'ko':(nl.indexOf('ja')===0?'ja':'en');
-    setLang(LANGS.indexOf(q)>=0?q:(LANGS.indexOf(saved)>=0?saved:nav));
-    all('.vvx .lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set'));});});
+    try{saved=localStorage.getItem(KEY);}catch(e){}
+    if(LANGS.indexOf(q)>=0) setLang(q,true);
+    else setLang(LANGS.indexOf(saved)>=0?saved:'en',false);
+    all('.vvx .lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set'),true);});});
 
     function vvAudio(box, src, title, peaks){
       var P='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>', S='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
