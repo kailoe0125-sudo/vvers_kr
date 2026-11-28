@@ -2,7 +2,7 @@
 SPOTIFY = 'https://open.spotify.com/intl-ko/artist/2Ck0QKROI7uOCg6PYwlodm'
 ARTIST_ID = '2Ck0QKROI7uOCg6PYwlodm'
 APPLE = 'https://music.apple.com/us/artist/starlight-melody/1874628595'
-YOUTUBE = 'https://www.youtube.com/@%EC%8A%A4%ED%83%80%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A9%9C%EB%A1%9C%EB%94%94'
+YOUTUBE = 'https://www.youtube.com/@starlightmelody_official'
 COLOR = {'HEENA': '#2F6FE4', 'SAKI': '#8B5E3C', 'KAILRI': '#CC2B32'}
 
 def album(aid):
