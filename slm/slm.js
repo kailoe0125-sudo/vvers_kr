@@ -36,6 +36,23 @@
   html.setAttribute('data-slm-view', qs.get('bmode') === 'view' ? 'post' : 'list');
   apply(lang);
 
+  /* ---- imweb preview: keep preview mode when moving between pages ---- */
+  var pv = qs.get('preview_mode');
+  if (pv) {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (!h || h.charAt(0) === '#' || /^(javascript:|mailto:|tel:)/i.test(h)) return;
+      try {
+        var u = new URL(h, location.href);
+        if (u.origin !== location.origin || u.searchParams.get('preview_mode') || /^\/admin/.test(u.pathname)) return;
+        u.searchParams.set('preview_mode', pv);
+        a.setAttribute('href', u.pathname + u.search + u.hash);
+      } catch (err) {}
+    }, true);
+  }
+
   /* ---- JP | KR switch ---- */
   function makeSwitch() {
     var s = document.createElement('span');
