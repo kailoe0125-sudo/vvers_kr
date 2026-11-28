@@ -77,7 +77,7 @@ about+='''
 listen=sec('listen')
 listen=re.sub(r'<div class="head">.*?</div>\s*(?=<div class="tabs")','<div class="head"><p class="label"><b>01</b> · Listen</p><h2>%s</h2></div>\n'%L('Full tracks','フル楽曲','완곡'),listen,flags=re.S)
 listen=listen.replace('src="ori-poster.jpg"','src="https://kailoe0125-sudo.github.io/vvers_kr/studio/ori-poster.jpg"').replace('data-audio="../audio/','data-audio="audio/')
-REELS=['DaZT4ufvnTZ','DbVvPQdv-kF','DeObQPkBdi0','DcgdKtkPAbP','Dbm04z3vd2M']
+REELS=['DaZT4ufvnTZ','DbVvPQdv-kF','DeObQPkBdi0','DcgdKtkPAbP','Dbm04z3vd2M','Dakd44kvWq3']
 reels='\n'.join('    <div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/%s/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/%s/" target="_blank" rel="noopener">Instagram Reel</a></blockquote></div>'%(r,r) for r in REELS)
 works=pagehead('Works',L('Listen to our work','作品を聴く','작업물 듣기'),L('Tap any track to play it right here.','タップするとこのページで再生できます。','영상을 누르면 이 페이지에서 바로 재생됩니다.'))
 works+='''
