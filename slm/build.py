@@ -56,11 +56,11 @@ def p_home():
 </a>
 ''' % (URL[key], CREAM, NAVY, EN, label, MUTED, sub)
     return '''<section style="background: %s">
-<div style="%s; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px">
-<a href="%s" target="_blank" rel="noopener" style="flex: 0 1 240px; min-width: 160px; display: block">%s</a>
+<div style="%s; padding: 64px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
+<a href="%s" target="_blank" rel="noopener" style="flex: 0 1 300px; min-width: 180px; display: block">%s</a>
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
 <span style="align-self: flex-start; background: %s; color: %s; %s; font-weight: 800; font-size: 13px; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 6px">NEW SINGLE</span>
-<h2 style="margin: 0; %s; font-size: clamp(28px, 4vw, 46px); line-height: 1.2; color: #FFFFFF">%s</h2>
+<h1 style="margin: 0; %s; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.25; color: #FFFFFF">%s</h1>
 <span style="display: flex; align-items: center; gap: 8px; color: %s; font-size: 16px">%sVocal HEENA · 2026 RELEASE</span>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px">%s%s%s</div>
 </div>
@@ -83,7 +83,10 @@ def p_home():
        WRAP, EN, NAVY, MUTED, t('お知らせ', '공지'), URL['news'], t('すべて見る', '전체 보기'), URL['news'], t('お知らせはまだありません。', '아직 공지가 없습니다.'), NAVY, WRAP, tiles)
 
 def p_news():
-    return head('NEWS', t('お知らせ', '공지')) + '<div style="height: 28px"></div>\n'
+    return head('NEWS', t('お知らせ', '공지')) + '''<section style="%s; padding: 36px 24px 88px">
+<div data-slm-list="news" data-src="%s" data-empty="%s" style="display: flex; flex-direction: column; border-top: 2px solid %s"></div>
+</section>
+''' % (WRAP, URL['news'], t('お知らせはまだありません。', '아직 공지가 없습니다.'), NAVY)
 
 def p_music():
     rel = ''

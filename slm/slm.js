@@ -1,47 +1,84 @@
 /* Starlight Melody — loader for the imweb code widgets.
-   Widget markup:  <div class="slm" data-page="home"></div>
+   Widget markup (same on every page):  <div class="slm" data-page="auto"></div> + slm.css + slm.js
+   - draws the yellow header (all menus + JP | KR switch) and hides imweb's own header
    - picks the language (Japanese by default, Korean when chosen; ?lang=ko / ?lang=ja also works)
    - loads pages/<page>.html from GitHub Pages into the widget
-   - fills news / story lists from the site's own boards, so new posts show up by themselves */
+   - fills news / story lists from the site's own boards, so new posts show up by themselves
+   - opens a board post inside the page (?ep=… on STORY, ?post=… on NEWS) */
 (function () {
   var root = document.querySelector('.slm');
   if (!root || root.getAttribute('data-slm-on')) return;
   root.setAttribute('data-slm-on', '1');
 
   var BASE = window.SLM_BASE || 'https://kailoe0125-sudo.github.io/vvers_kr/slm/';
-  var V = '2';
+  var V = '3';
   var KEY = 'slm_lang';
+  var html = document.documentElement;
+  var qs;
+  try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; } }; }
+
   var page = root.getAttribute('data-page') || 'auto';
   if (page === 'auto') {
     var seg = (location.pathname.split('/')[1] || 'home').toLowerCase();
     page = { home: 'home', news: 'news', music: 'music', story: 'story', characters: 'characters', shop: 'shop', contact: 'contact', kr: 'kr' }[seg] || '';
   }
-  var html = document.documentElement;
-  var qs;
-  try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; } }; }
+  var pv = qs.get('preview_mode');
+  function withPreview(url) { return pv ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'preview_mode=' + encodeURIComponent(pv) : url; }
 
+  /* ---- language ---- */
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function keep(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
   var q = qs.get('lang');
   var lang = (q === 'ko' || q === 'ja') ? q : (saved() === 'ko' ? 'ko' : 'ja');
   if (q === 'ko' || q === 'ja') keep(q);
-
   function apply(l) {
     lang = l;
     html.setAttribute('data-slm-lang', l);
     var b = document.querySelectorAll('[data-slm-set]');
     for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-slm-set') === l ? 'true' : 'false');
   }
+  function T(ja, ko) { return '<span class="slm-t-ja">' + ja + '</span><span class="slm-t-ko">' + ko + '</span>'; }
+
+  var readId = page === 'story' ? qs.get('ep') : (page === 'news' ? qs.get('post') : null);
+  if (readId && !/^\d+$/.test(readId)) readId = null;
   html.setAttribute('data-slm-page', page);
-  html.setAttribute('data-slm-view', qs.get('bmode') === 'view' ? 'post' : 'list');
+  html.setAttribute('data-slm-view', readId ? 'read' : (qs.get('bmode') === 'view' ? 'post' : 'list'));
   apply(lang);
 
-  /* ---- imweb preview: keep preview mode when moving between pages ---- */
-  var pv = qs.get('preview_mode');
-  if (pv) {
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
+  /* The old /KR page only hosts the Korean episode board now: send visits to the Korean home. */
+  if (page === 'kr' && qs.get('bmode') !== 'view') {
+    keep('ko');
+    location.replace(withPreview('/home?lang=ko'));
+    return;
+  }
+
+  /* ---- clicks: language switch, mobile menu, preview links, song filter ---- */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    var set = t.closest('[data-slm-set]');
+    if (set) { e.preventDefault(); e.stopPropagation(); keep(set.getAttribute('data-slm-set')); apply(set.getAttribute('data-slm-set')); return; }
+    var mb = t.closest('.slm-menu-btn');
+    if (mb) {
+      var hd = mb.closest('.slm-header'), open = !hd.classList.contains('slm-open');
+      hd.classList.toggle('slm-open', open);
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    var chip = t.closest('[data-slm-filter]');
+    if (chip) {
+      var key = chip.getAttribute('data-slm-filter'), scope = chip.closest('.slm-ja, .slm-ko') || root;
+      var chips = scope.querySelectorAll('[data-slm-filter]'), rows = scope.querySelectorAll('[data-vocal]'), i;
+      for (i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', chips[i] === chip ? 'true' : 'false');
+      for (i = 0; i < rows.length; i++) {
+        var on = key === 'ALL' || (',' + rows[i].getAttribute('data-vocal') + ',').indexOf(',' + key + ',') >= 0;
+        rows[i].classList.toggle('slm-hidden', !on);
+      }
+      return;
+    }
+    /* imweb preview: stay in preview when moving between pages */
+    var a = pv ? t.closest('a[href]') : null;
+    if (a) {
       var h = a.getAttribute('href');
       if (!h || h.charAt(0) === '#' || /^(javascript:|mailto:|tel:)/i.test(h)) return;
       try {
@@ -50,65 +87,51 @@
         u.searchParams.set('preview_mode', pv);
         a.setAttribute('href', u.pathname + u.search + u.hash);
       } catch (err) {}
-    }, true);
-  }
+    }
+  }, true);
 
-  /* ---- JP | KR switch ---- */
-  function makeSwitch() {
-    var s = document.createElement('span');
-    s.className = 'slm-switch';
-    s.setAttribute('role', 'group');
-    s.setAttribute('aria-label', 'Language');
-    s.innerHTML = '<button type="button" data-slm-set="ja">JP</button><button type="button" data-slm-set="ko">KR</button>';
-    return s;
-  }
-  function placeSwitch() {
-    var placed = 0, links = document.querySelectorAll('a');
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      if (a.closest('.slm')) continue;
-      if ((a.textContent || '').replace(/\s+/g, '') !== 'KR') continue;
-      var li = a.closest('li');
-      if (!li || li.querySelector('.slm-switch')) continue;
-      a.style.display = 'none';
-      li.classList.add('slm-switch-li');
-      li.appendChild(makeSwitch());
-      placed++;
+  /* ---- header ---- */
+  var MENU = [['HOME', '/home', 'home'], ['NEWS', '/NEWS', 'news'], ['MUSIC', '/MUSIC', 'music'], ['STORY', '/STORY', 'story'],
+              ['CHARACTERS', '/CHARACTERS', 'characters'], ['SHOP', '/SHOP', 'shop'], ['CONTACT', '/CONTACT', 'contact']];
+  function buildHeader() {
+    if (document.querySelector('.slm-header')) return;
+    var links = '';
+    for (var i = 0; i < MENU.length; i++) {
+      links += '<a href="' + MENU[i][1] + '"' + (MENU[i][2] === page ? ' aria-current="page"' : '') + '>' + MENU[i][0] + '</a>';
     }
-    if (!placed && !document.querySelector('.slm-bar')) {
-      var bar = document.createElement('div');
-      bar.className = 'slm-bar';
-      bar.appendChild(makeSwitch());
-      root.parentNode.insertBefore(bar, root);
-    }
+    var hd = document.createElement('div');
+    hd.className = 'slm-header';
+    hd.innerHTML = '<div class="slm-header-in">' +
+      '<a class="slm-logo" href="/home">' + T('スターライトメロディ', '스타라이트멜로디') + '</a>' +
+      '<div class="slm-header-right">' +
+      '<nav class="slm-nav" aria-label="Menu">' + links + '</nav>' +
+      '<span class="slm-switch" role="group" aria-label="Language"><button type="button" data-slm-set="ja">JP</button><button type="button" data-slm-set="ko">KR</button></span>' +
+      '<button type="button" class="slm-menu-btn" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>' +
+      '</div></div>';
+    var native = document.getElementById('doz_header_wrap');
+    if (native && native.parentNode) native.parentNode.insertBefore(hd, native);
+    else document.body.insertBefore(hd, document.body.firstChild);
     apply(lang);
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target && e.target.closest ? e.target.closest('[data-slm-set]') : null;
-    if (!b) return;
-    e.preventDefault();
-    e.stopPropagation();
-    keep(b.getAttribute('data-slm-set'));
-    apply(b.getAttribute('data-slm-set'));
-  }, true);
 
   /* ---- board lists ---- */
   var cache = {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function epOf(title) {
+    var m = String(title).replace(/^\s*\[[^\]]*\]\s*/, '').match(/^\s*EP\s*\.?\s*(\d+)\s*\.?\s*(.*)$/i);
+    return m ? { no: parseInt(m[1], 10), name: m[2].trim() } : null;
+  }
   function posts(src) {
     if (!cache[src]) {
-      cache[src] = fetch(src, { credentials: 'omit' }).then(function (r) { return r.text(); }).then(function (t) {
+      cache[src] = fetch(withPreview(src)).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var d = new DOMParser().parseFromString(t, 'text/html');
         var as = d.querySelectorAll('a[href*="bmode=view"]'), map = {}, list = [];
         for (var i = 0; i < as.length; i++) {
-          var href = as[i].getAttribute('href') || '';
-          var m = href.match(/idx=(\d+)/);
+          var m = (as[i].getAttribute('href') || '').match(/idx=(\d+)/);
           if (!m) continue;
           var title = (as[i].textContent || '').replace(/\s+/g, ' ').trim();
           var p = map[m[1]];
-          if (!p) {
-            p = map[m[1]] = { idx: m[1], title: '', date: '', cat: '', href: src.replace(/\/$/, '') + '/?bmode=view&idx=' + m[1] + '&t=board' };
-            list.push(p);
-          }
+          if (!p) { p = map[m[1]] = { idx: m[1], title: '', date: '', cat: '' }; list.push(p); }
           if (title.length > p.title.length) p.title = title;
           if (title && !p.cat && as[i].parentElement) {
             var c = (as[i].parentElement.textContent || '').replace(/\s+/g, ' ').trim();
@@ -117,8 +140,7 @@
           if (!p.date) {
             var el = as[i], hop = 0;
             while (el && hop < 5 && !p.date) {
-              var own = el.querySelectorAll ? el.querySelectorAll('a[href*="bmode=view"]') : [];
-              var ids = {};
+              var own = el.querySelectorAll ? el.querySelectorAll('a[href*="bmode=view"]') : [], ids = {};
               for (var k = 0; k < own.length; k++) { var mm = (own[k].getAttribute('href') || '').match(/idx=(\d+)/); if (mm) ids[mm[1]] = 1; }
               if (Object.keys(ids).length > 1) break;
               var dm = (el.textContent || '').match(/(20\d{2})[-.\/]\s?(\d{1,2})[-.\/]\s?(\d{1,2})/);
@@ -132,92 +154,117 @@
     }
     return cache[src];
   }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function epOf(title) {
-    var m = title.match(/^\s*EP\s*\.?\s*(\d+)\s*\.?\s*(.*)$/i);
-    return m ? { no: parseInt(m[1], 10), name: m[2].trim() } : null;
+  function epHref(src, idx) { return '/STORY?ep=' + idx + (src === '/KR' ? '&b=kr' : ''); }
+  function episodes(src) {
+    return posts(src).then(function (list) {
+      var eps = [];
+      list.forEach(function (p) { var e = epOf(p.title); if (e) eps.push({ no: e.no, name: e.name, idx: p.idx, href: epHref(src, p.idx) }); });
+      eps.sort(function (a, b) { return a.no - b.no; });
+      return eps;
+    });
   }
   function fillLists() {
     var boxes = root.querySelectorAll('[data-slm-list]');
     Array.prototype.forEach.call(boxes, function (box) {
       var kind = box.getAttribute('data-slm-list'), src = box.getAttribute('data-src');
       var empty = '<p class="slm-empty">' + esc(box.getAttribute('data-empty') || '') + '</p>';
-      posts(src).then(function (list) {
-        var out = '';
-        if (kind === 'news') {
-          var lim = parseInt(box.getAttribute('data-limit') || '0', 10) || list.length;
+      if (kind === 'news') {
+        posts(src).then(function (list) {
+          var out = '', lim = parseInt(box.getAttribute('data-limit') || '0', 10) || list.length;
           list.slice(0, lim).forEach(function (p) {
-            out += '<a class="slm-row slm-news" href="' + esc(p.href) + '">' + (p.date ? '<span class="slm-date">' + esc(p.date) + '</span>' : '') + (p.cat ? '<span class="slm-cat">' + esc(p.cat) + '</span>' : '') +
-              '<span class="slm-title">' + esc(p.title) + '</span></a>';
+            out += '<a class="slm-row slm-news" href="/NEWS?post=' + p.idx + '">' + (p.date ? '<span class="slm-date">' + esc(p.date) + '</span>' : '') +
+              (p.cat ? '<span class="slm-cat">' + esc(p.cat) + '</span>' : '') + '<span class="slm-title">' + esc(p.title) + '</span></a>';
           });
-        } else {
-          var lo = parseInt(box.getAttribute('data-min') || '0', 10), hi = parseInt(box.getAttribute('data-max') || '999', 10), eps = [];
-          list.forEach(function (p) { var e = epOf(p.title); if (e && e.no >= lo && e.no <= hi) eps.push({ no: e.no, name: e.name, href: p.href }); });
-          eps.sort(function (a, b) { return a.no - b.no; });
+          box.innerHTML = out || empty;
+        });
+      } else {
+        var lo = parseInt(box.getAttribute('data-min') || '0', 10), hi = parseInt(box.getAttribute('data-max') || '999', 10);
+        episodes(src).then(function (eps) {
+          var out = '';
           eps.forEach(function (e) {
-            out += '<a class="slm-row" href="' + esc(e.href) + '"><span class="slm-no">EP.' + ('0' + e.no).slice(-2) + '</span><span class="slm-title">' + esc(e.name) + '</span></a>';
+            if (e.no < lo || e.no > hi) return;
+            out += '<a class="slm-row" href="' + e.href + '"><span class="slm-no">EP.' + ('0' + e.no).slice(-2) + '</span><span class="slm-title">' + esc(e.name) + '</span></a>';
           });
           if (eps.length && lo <= 1) {
             var scope = box.closest('.slm-ja, .slm-ko') || root, first = scope.querySelectorAll('[data-slm-first]');
             for (var i = 0; i < first.length; i++) first[i].setAttribute('href', eps[0].href);
           }
-        }
-        box.innerHTML = out || empty;
-      });
+          box.innerHTML = out || empty;
+        });
+      }
     });
   }
 
-  /* ---- song filter ---- */
-  root.addEventListener('click', function (e) {
-    var b = e.target && e.target.closest ? e.target.closest('[data-slm-filter]') : null;
-    if (!b) return;
-    var key = b.getAttribute('data-slm-filter'), scope = b.closest('.slm-ja, .slm-ko') || root;
-    var chips = scope.querySelectorAll('[data-slm-filter]'), rows = scope.querySelectorAll('[data-vocal]'), i;
-    for (i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', chips[i] === b ? 'true' : 'false');
-    for (i = 0; i < rows.length; i++) {
-      var on = key === 'ALL' || (',' + rows[i].getAttribute('data-vocal') + ',').indexOf(',' + key + ',') >= 0;
-      rows[i].classList.toggle('slm-hidden', !on);
+  /* ---- reading a post inside the page ---- */
+  function cleanBody(el) {
+    var bad = el.querySelectorAll('script, style, iframe:not([src*="youtube"]):not([src*="spotify"]), link, meta, form, input, button');
+    for (var i = 0; i < bad.length; i++) bad[i].parentNode.removeChild(bad[i]);
+    var all = el.querySelectorAll('*');
+    for (i = 0; i < all.length; i++) {
+      var at = all[i].attributes;
+      for (var k = at.length - 1; k >= 0; k--) if (/^on/i.test(at[k].name)) all[i].removeAttribute(at[k].name);
+      all[i].style.fontFamily = ''; all[i].style.fontSize = ''; all[i].style.lineHeight = '';
     }
-  });
-
-  /* ---- native widgets that the designed lists replace ---- */
-  function widgetOf(el) {
-    while (el && el !== document.body) { if (el.id && /^w20\d+/.test(el.id)) return el; el = el.parentElement; }
-    return null;
+    return el.innerHTML;
   }
-  function tidyNative() {
-    var view = html.getAttribute('data-slm-view'), boards = document.querySelectorAll('.section_wrap .widget.board'), i;
-    if (page === 'story' && view === 'list') {
-      for (i = 0; i < boards.length; i++) { var w = boards[i].closest('.section_wrap') || widgetOf(boards[i]); if (w && !w.contains(root)) w.classList.add('slm-hidden'); }
-    }
-    if (page === 'shop') {
-      /* Shop is not open yet: keep only the "coming soon" block, hide the empty product list. */
-      var secs = document.querySelectorAll('.section_wrap');
-      for (i = 0; i < secs.length; i++) if (!secs[i].contains(root)) secs[i].classList.add('slm-hidden');
-    }
-    if (page === 'kr' && view === 'post') {
-      var keepers = [], mine = widgetOf(root);
-      for (i = 0; i < boards.length; i++) { var bw = widgetOf(boards[i]); if (bw) keepers.push(bw); }
-      if (!keepers.length) return;
-      var all = document.querySelectorAll('.section_wrap [id^="w20"]');
-      for (i = 0; i < all.length; i++) {
-        var el = all[i], ok = el === mine;
-        for (var k = 0; k < keepers.length && !ok; k++) ok = el === keepers[k] || el.contains(keepers[k]) || keepers[k].contains(el);
-        if (mine && (el.contains(mine) || mine.contains(el))) ok = true;
-        if (!ok) el.classList.add('slm-hidden');
+  function openReader() {
+    var isStory = page === 'story';
+    var src = isStory ? (qs.get('b') === 'kr' ? '/KR' : '/STORY') : '/NEWS';
+    var back = isStory ? '/STORY' : '/NEWS';
+    var box = document.createElement('div');
+    box.className = 'slm-reader';
+    box.innerHTML = '<p class="slm-empty">' + T('読み込み中…', '불러오는 중…') + '</p>';
+    root.appendChild(box);
+    var postP = fetch(withPreview(src + '/?bmode=view&idx=' + readId + '&t=board')).then(function (r) { return r.ok ? r.text() : ''; });
+    var listP = isStory ? episodes(src) : posts(src);
+    Promise.all([postP, listP]).then(function (res) {
+      var d = new DOMParser().parseFromString(res[0], 'text/html');
+      var tEl = d.querySelector('.view_tit'), bEl = d.querySelector('.board_txt_area .fr-view') || d.querySelector('.board_txt_area');
+      if (!tEl || !bEl) {
+        box.innerHTML = '<p class="slm-empty">' + T('この記事は見つかりませんでした。', '글을 찾을 수 없습니다.') + '</p><nav class="slm-reader-nav"><span></span><a href="' + back + '">' + T('一覧へ', '목록으로') + '</a><span></span></nav>';
+        return;
       }
+      var raw = (tEl.textContent || '').replace(/\s+/g, ' ').trim();
+      var cat = (raw.match(/^\[([^\]]*)\]/) || [])[1] || '';
+      var title = raw.replace(/^\[[^\]]*\]\s*/, '');
+      var kicker = cat, nav = '';
+      if (isStory) {
+        var e = epOf(title), eps = res[1], pos = -1;
+        for (var i = 0; i < eps.length; i++) if (eps[i].idx === readId) pos = i;
+        if (e) { kicker = (cat ? cat + ' · ' : '') + 'EP.' + ('0' + e.no).slice(-2); title = e.name; }
+        var prev = pos > 0 ? eps[pos - 1] : null, next = pos >= 0 && pos < eps.length - 1 ? eps[pos + 1] : null;
+        nav = (prev ? '<a href="' + prev.href + '">' + T('前の話', '이전 화') + '　EP.' + ('0' + prev.no).slice(-2) + '</a>' : '<span></span>') +
+          '<a href="' + back + '">' + T('一覧', '목록') + '</a>' +
+          (next ? '<a class="slm-next" href="' + next.href + '">' + T('次の話', '다음 화') + '　EP.' + ('0' + next.no).slice(-2) + ' ' + esc(next.name) + '</a>' : '<span></span>');
+      } else {
+        var list = res[1], me = null;
+        for (var j = 0; j < list.length; j++) if (list[j].idx === readId) me = list[j];
+        if (me) kicker = (me.date || '') + (me.date && (cat || me.cat) ? ' · ' : '') + (cat || me.cat || '');
+        nav = '<span></span><a href="' + back + '">' + T('一覧', '목록') + '</a><span></span>';
+      }
+      box.innerHTML = '<a class="slm-reader-back" href="' + back + '">' + (isStory ? T('STORY 一覧へ', 'STORY 목록으로') : T('NEWS 一覧へ', 'NEWS 목록으로')) + '</a>' +
+        '<header class="slm-reader-head">' + (kicker ? '<span class="slm-reader-kicker">' + esc(kicker) + '</span>' : '') + '<h1>' + esc(title) + '</h1></header>' +
+        '<div class="slm-reader-body">' + cleanBody(bEl) + '</div>' +
+        '<nav class="slm-reader-nav">' + nav + '</nav>';
+      try { document.title = title + ' : ' + document.title.replace(/^.* : /, ''); } catch (err) {}
+    }).catch(function () {
+      box.innerHTML = '<p class="slm-empty">' + T('読み込めませんでした。', '불러오지 못했습니다.') + '</p>';
+    });
+  }
+
+  /* ---- native widgets that the designed blocks replace ---- */
+  function tidyNative() {
+    var secs = document.querySelectorAll('.section_wrap'), i;
+    if (page === 'story' || page === 'shop' || page === 'news') {
+      /* story, news: the designed list / reader replaces the board. shop: not open yet. */
+      for (i = 0; i < secs.length; i++) if (!secs[i].contains(root)) secs[i].classList.add('slm-hidden');
     }
   }
 
   function start() {
-    /* The old /KR page only hosts the Korean episode board now: send list visits to the Korean home. */
-    if (page === 'kr' && html.getAttribute('data-slm-view') === 'list') {
-      keep('ko');
-      location.replace('/home?lang=ko' + (qs.get('preview_mode') ? '&preview_mode=' + qs.get('preview_mode') : ''));
-      return;
-    }
-    placeSwitch();
+    buildHeader();
     tidyNative();
+    if (readId) { openReader(); return; }
     if (!page) return;
     fetch(BASE + 'pages/' + page + '.html?v=' + V).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       if (t) { root.innerHTML = t; fillLists(); }

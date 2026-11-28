@@ -1,7 +1,7 @@
 /* Starlight Melody — styles for the imweb code widgets. Everything is scoped under .slm or the slm- prefix. */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap');
 
-.slm{font-family:'Noto Sans JP','Noto Sans KR',system-ui,sans-serif;color:#171A3A;line-height:1.7;font-size:16px;text-align:left;word-break:normal;overflow-wrap:anywhere;min-height:1px}
+.slm{font-family:'Noto Sans JP','Noto Sans KR',system-ui,sans-serif;color:#171A3A;line-height:1.7;font-size:16px;text-align:left;word-break:normal;overflow-wrap:break-word;line-break:strict;min-height:1px}
 html[data-slm-lang="ko"] .slm{font-family:'Noto Sans KR','Noto Sans JP',system-ui,sans-serif;word-break:keep-all}
 .slm *,.slm *::before,.slm *::after{box-sizing:border-box}
 .slm a{color:#171A3A}
@@ -48,3 +48,47 @@ li.slm-switch-li{display:flex !important;align-items:center;padding:0 10px}
 /* reading comfort for an open board post */
 html[data-slm-view="post"] .board_view .board_txt_area,
 html[data-slm-view="post"] .board_view .fr-view{font-size:17px;line-height:2}
+
+/* small two-language labels written by slm.js */
+.slm-t-ko{display:none}
+html[data-slm-lang="ko"] .slm-t-ko{display:inline}
+html[data-slm-lang="ko"] .slm-t-ja{display:none}
+
+/* ---- header: replaces imweb's own header on every page that carries the widget ---- */
+html[data-slm-page] #doz_header_wrap{display:none !important}
+.slm-header{position:sticky;top:0;z-index:1000;background:#FFE45C;color:#171A3A;font-family:'Noto Sans JP','Noto Sans KR',system-ui,sans-serif;line-height:1.4;text-align:left}
+.slm-header *{box-sizing:border-box}
+.slm-header-in{position:relative;max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;min-height:64px}
+.slm-header .slm-logo{font:900 22px/1.2 'Zen Maru Gothic','Noto Sans KR',sans-serif;color:#171A3A;text-decoration:none;white-space:nowrap}
+.slm-header-right{display:flex;align-items:center;gap:10px 18px}
+.slm-nav{display:flex;align-items:center;gap:6px 22px;font:700 13px/1 'Montserrat',sans-serif;letter-spacing:.08em}
+.slm-nav a{color:#171A3A;text-decoration:none;padding:12px 0 9px;border-bottom:3px solid transparent;white-space:nowrap}
+.slm-nav a:hover,.slm-nav a:focus{color:#171A3A;border-bottom-color:rgba(23,26,58,.35);text-decoration:none}
+.slm-nav a[aria-current="page"]{border-bottom-color:#171A3A}
+.slm-header .slm-switch{background:#FFE45C;flex:none}
+.slm-menu-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;border:2px solid #171A3A;border-radius:12px;background:transparent;cursor:pointer}
+.slm-menu-btn span{display:block;height:2px;background:#171A3A;border-radius:2px}
+@media (max-width:980px){
+  .slm-menu-btn{display:flex}
+  .slm-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#FFE45C;border-top:2px solid #171A3A;border-bottom:2px solid #171A3A;flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 14px;font-size:15px}
+  .slm-header.slm-open .slm-nav{display:flex}
+  .slm-nav a{min-height:46px;display:flex;align-items:center;padding:0;border-bottom:1px solid rgba(23,26,58,.2)}
+  .slm-nav a[aria-current="page"]{border-bottom-color:#171A3A}
+  .slm-header .slm-logo{font-size:17px}
+  .slm-header-in{padding:10px 16px;gap:8px 10px}
+  .slm-header-right{gap:8px}
+  .slm-header .slm-switch button{padding:0 10px;min-height:36px}
+}
+
+/* ---- reading a post inside the page ---- */
+.slm .slm-reader{max-width:768px;margin:0 auto;padding:48px 24px 88px;display:flex;flex-direction:column;gap:24px}
+.slm .slm-reader-back{font-weight:700;font-size:14px;align-self:flex-start}
+.slm .slm-reader-head{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid #171A3A;padding-bottom:22px}
+.slm .slm-reader-kicker{font:800 14px/1.4 'Montserrat','Noto Sans JP','Noto Sans KR',sans-serif;letter-spacing:.08em;color:#4A4E73}
+.slm .slm-reader-head h1{margin:0;font:900 clamp(28px,6vw,40px)/1.3 'Zen Maru Gothic','Noto Sans KR',sans-serif;color:#171A3A}
+.slm .slm-reader-body{font-size:18px;line-height:2.1;color:#171A3A}
+.slm .slm-reader-body p{margin:0 0 1.1em}
+.slm .slm-reader-body img{max-width:100%;height:auto;border-radius:12px}
+.slm .slm-reader-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:2px solid #171A3A;padding-top:22px;font-weight:700;font-size:14px}
+.slm .slm-reader-nav .slm-next{background:#171A3A;color:#FFFFFF;text-decoration:none;font-size:15px;padding:13px 24px;border-radius:999px}
+.slm .slm-reader-nav .slm-next:hover{color:#FFFFFF;background:#2A2F63}
