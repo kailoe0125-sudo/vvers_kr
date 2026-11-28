@@ -1,0 +1,201 @@
+/* V_VERS site styles for vvers.com (imweb code widgets). Same look as /studio: white cue-sheet page, thin rules, mono labels, one ultramarine accent. Everything is scoped under .vvx. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Schibsted+Grotesk:wght@500;600;700&display=swap');
+.vvx{
+  --bg:#FFFFFF; --paper:#F5F7FB; --line:#E2E6EE; --line-2:#CBD2DE;
+  --ink:#0C1424; --soft:#3C465A; --muted:#677187;
+  --accent:#1F49D1; --accent-ink:#FFFFFF; --accent-tint:#EBF0FD;
+  --f-en:"Schibsted Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-ja:"Noto Sans JP","Hiragino Sans","Yu Gothic",var(--f-en);
+  --f-ko:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",var(--f-en);
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-body:var(--f-en);
+  background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;text-align:left;-webkit-font-smoothing:antialiased;letter-spacing:0;
+}
+.vvx[data-lang="ja"]{--f-body:var(--f-ja);line-break:strict;overflow-wrap:anywhere}
+.vvx[data-lang="ko"]{--f-body:var(--f-ko);word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.vvx *,.vvx *::before,.vvx *::after{box-sizing:border-box}
+.vvx a{color:inherit}
+.vvx img{max-width:100%;display:block}
+.vvx h1,.vvx h2,.vvx h3,.vvx p,.vvx ul,.vvx dl,.vvx dd{margin:0;color:inherit;font-family:inherit}
+.vvx [hidden]{display:none!important}
+.vvx[data-lang="en"] .ja,.vvx[data-lang="en"] .ko,
+.vvx[data-lang="ja"] .en,.vvx[data-lang="ja"] .ko,
+.vvx[data-lang="ko"] .en,.vvx[data-lang="ko"] .ja{display:none!important}
+
+.vvx .wrap{max-width:1160px;margin:0 auto;padding-left:20px;padding-right:20px}
+.vvx section{padding:104px 0;border-top:1px solid var(--line);margin:0}
+.vvx .label{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vvx .label b{color:var(--accent);font-weight:500}
+.vvx h2{font-size:clamp(30px,4vw,46px);line-height:1.18;font-weight:700;letter-spacing:-.015em;text-wrap:balance;max-width:22ch}
+.vvx[data-lang="ja"] h2,.vvx[data-lang="ko"] h2{letter-spacing:0;line-height:1.3}
+.vvx .lead{color:var(--soft);font-size:18px;max-width:60ch}
+.vvx .head{display:flex;flex-direction:column;gap:16px;margin-bottom:52px}
+.vvx .paper{background:var(--paper)}
+
+/* language strip */
+.vvx .langbar{border-bottom:1px solid var(--line)}
+.vvx .langbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.vvx .lang{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.vvx .lang button{font-family:var(--f-en);font-size:13px;font-weight:600;line-height:1.4;background:none;border:0;border-radius:0;color:var(--muted);padding:6px 11px;margin:0;cursor:pointer}
+.vvx .lang button + button{border-left:1px solid var(--line-2)}
+.vvx .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* hero */
+.vvx .hero{padding:88px 0 88px;border-top:0}
+.vvx .hero h1{font-family:var(--f-en);font-size:clamp(42px,7.2vw,92px);line-height:1.02;letter-spacing:-.03em;font-weight:700;max-width:12ch;text-wrap:balance;margin-top:24px}
+.vvx .hero h1 em{font-style:normal;color:var(--accent)}
+.vvx[data-lang="ja"] .hero h1{font-family:var(--f-ja);font-size:clamp(34px,5.6vw,68px);letter-spacing:-.01em;line-height:1.22;max-width:15ch}
+.vvx[data-lang="ko"] .hero h1{font-family:var(--f-ko);font-size:clamp(34px,5.6vw,68px);letter-spacing:-.01em;line-height:1.22;max-width:15ch}
+.vvx .hero .lead{margin-top:28px;font-size:19px}
+.vvx .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+.vvx .door{display:flex;flex-direction:column;gap:10px;padding:26px 26px 24px;border:1px solid var(--line-2);border-radius:14px;text-decoration:none;background:var(--bg);transition:border-color .15s,background .15s;min-width:0}
+.vvx .door:hover{border-color:var(--accent);background:var(--accent-tint)}
+.vvx .door .t{font-size:22px;font-weight:700;line-height:1.3}
+.vvx .door .s{color:var(--soft);font-size:15px}
+.vvx .door .go{font-family:var(--f-mono);font-size:13px;color:var(--accent);margin-top:6px}
+.vvx .proof{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.vvx .proof > span{display:flex;gap:8px;align-items:baseline}
+.vvx .proof .label{letter-spacing:.1em}
+
+/* page head (inner pages) */
+.vvx .pagehead{padding:80px 0 72px;border-top:0}
+.vvx .pagehead h1{font-size:clamp(36px,5.4vw,68px);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:18ch;text-wrap:balance;margin-top:20px}
+.vvx[data-lang="ja"] .pagehead h1,.vvx[data-lang="ko"] .pagehead h1{font-size:clamp(30px,4.4vw,54px);letter-spacing:-.005em;line-height:1.25}
+.vvx .pagehead .lead{margin-top:22px;font-size:19px}
+
+/* featured */
+.vvx .feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.vvx .feature + .feature{margin-top:72px;padding-top:72px;border-top:1px solid var(--line)}
+.vvx .media{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0C1424;max-width:100%}
+.vvx .media img{width:100%;height:100%;object-fit:cover}
+.vvx .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vvx .play{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;background:#0C1424 center/cover no-repeat}
+.vvx .play::after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%231F49D1'/%3E%3C/svg%3E") 55% 50%/28px no-repeat;box-shadow:0 6px 24px rgba(12,20,36,.3);transition:transform .15s}
+.vvx .play:hover::after{transform:translate(-50%,-50%) scale(1.06)}
+.vvx .feature .meta{display:flex;flex-direction:column;gap:16px;min-width:0}
+.vvx .feature h3{font-size:clamp(24px,2.8vw,32px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance;font-weight:700}
+.vvx dl.sheet{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line)}
+.vvx dl.sheet dt,.vvx dl.sheet dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0;font-weight:400}
+.vvx dl.sheet dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-right:24px;padding-top:13px}
+
+/* listen */
+.vvx .tabs{display:flex;gap:4px;margin-bottom:32px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.vvx .tabs button{font:inherit;font-size:15px;font-weight:600;padding:10px 4px;margin:0 20px -1px 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);cursor:pointer}
+.vvx .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.vvx .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.vvx .track{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vvx .track .media{margin-bottom:8px}
+.vvx .track .t{font-weight:700;font-size:17px}
+.vvx .track .s{color:var(--muted);font-size:14px}
+.vvx .note{color:var(--muted);font-size:15px;margin-top:28px;max-width:70ch}
+
+/* reels */
+.vvx .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.vvx .reels > div{min-width:0}
+.vvx .reels .instagram-media{min-width:0!important;max-width:none!important;width:100%!important;margin:0!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important}
+.vvx .reels blockquote.instagram-media{padding:24px;background:var(--bg);font-size:15px;color:var(--soft)}
+
+/* about */
+.vvx .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:start}
+.vvx .prose{display:flex;flex-direction:column;gap:18px;color:var(--soft);font-size:18px;max-width:62ch}
+.vvx .band{background:var(--ink);color:#fff;border-top:0}
+.vvx .band .label{color:#9DB4FF}
+.vvx .band .lead{color:#C9D1E0}
+.vvx .band .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.vvx .band .row > div{flex:1 1 420px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.vvx .band h2{color:#fff}
+
+/* services */
+.vvx .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.vvx .col{border:1px solid var(--line);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:20px;min-width:0;background:var(--bg);scroll-margin-top:96px}
+.vvx .col h3{font-size:24px;line-height:1.3;font-weight:700}
+.vvx .col .who{color:var(--soft);font-size:15px;margin-top:-10px}
+.vvx .items{list-style:none;padding:0;display:flex;flex-direction:column}
+.vvx .items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline;margin:0;list-style:none}
+.vvx .items li > span:last-child{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.vvx .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.vvx .svc + .why{margin-top:64px}
+.vvx .why > div{display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:18px}
+.vvx .why h3{font-size:18px;font-weight:700}
+.vvx .why p{color:var(--soft);font-size:15px}
+
+/* process */
+.vvx .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.vvx .step{padding:22px 16px 6px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vvx .step .n{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.vvx .step b{font-size:18px;line-height:1.3}
+.vvx .step > span:last-child{color:var(--soft);font-size:14px;line-height:1.5}
+
+/* pricing */
+.vvx .prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.vvx .price{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:26px 0;border-top:1px solid var(--line-2)}
+.vvx .price:last-child{border-bottom:1px solid var(--line-2)}
+.vvx .price b{font-size:22px;display:block}
+.vvx .price small{color:var(--muted);font-size:14px}
+.vvx .price .v{font-family:var(--f-en);font-weight:700;font-size:clamp(32px,4vw,46px);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vvx .price .v small{font-size:14px;font-weight:500;letter-spacing:0;margin-left:4px}
+.vvx table{width:100%;border-collapse:collapse;font-size:15px;border:0;margin:0}
+.vvx th,.vvx td{padding:13px 0;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;background:none}
+.vvx td:last-child,.vvx th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:16px}
+.vvx th{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom-color:var(--line-2)}
+.vvx .license{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vvx .license > div{background:var(--paper);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.vvx .license b{font-size:16px}
+.vvx .license p{color:var(--soft);font-size:15px}
+
+/* buttons */
+.vvx .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:inherit;font-weight:600;font-size:16px;line-height:1.4;padding:13px 22px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);cursor:pointer}
+.vvx .btn:hover{border-color:var(--ink)}
+.vvx .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.vvx .btn.primary:hover{filter:brightness(1.08)}
+.vvx .btn.onink{background:#fff;border-color:#fff;color:var(--ink)}
+.vvx .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.vvx .closing .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.vvx .closing h2{max-width:26ch}
+.vvx .closing .cta{margin-top:0}
+.vvx .closing{padding:80px 0}
+
+/* contact intro */
+.vvx .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vvx .way{display:flex;flex-direction:column;gap:8px;min-width:0;padding:24px;background:var(--paper);border-radius:14px}
+.vvx .way a,.vvx .way code{font-family:var(--f-en);font-size:19px;font-weight:600;text-decoration:none;word-break:break-all;background:none;color:var(--ink);padding:0}
+.vvx .way a:hover{color:var(--accent)}
+.vvx .copy{font:inherit;font-size:13px;line-height:1.4;background:var(--bg);border:1px solid var(--line-2);color:var(--soft);border-radius:8px;padding:3px 10px;margin:0;cursor:pointer;width:max-content}
+
+.vvx :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:900px){
+  .vvx .feature,.vvx .prices,.vvx .svc,.vvx .license,.vvx .split,.vvx .ways{grid-template-columns:minmax(0,1fr)}
+  .vvx .feature{gap:28px}
+  .vvx .split{gap:28px}
+  .vvx .grid,.vvx .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vvx .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vvx .why{grid-template-columns:1fr;gap:24px}
+  .vvx section{padding:76px 0}
+  .vvx .hero{padding:56px 0 64px}
+  .vvx .pagehead{padding:56px 0 52px}
+}
+@media (max-width:560px){
+  .vvx .doors,.vvx .grid,.vvx .reels{grid-template-columns:minmax(0,1fr)}
+  .vvx .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vvx .price{flex-direction:column;gap:6px}
+  .vvx .col{padding:24px}
+  .vvx .items li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .vvx .items li > span:last-child{white-space:normal}
+  .vvx .langbar .label{display:none}
+  .vvx .langbar .wrap{justify-content:flex-end}
+}
+@media (prefers-reduced-motion:reduce){.vvx *{transition:none!important}}
+/* audio portfolio card */
+.vvx .vv-audio{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;background:#0C1424;color:#fff;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.vvx .vv-audio .vv-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.vvx .vv-audio .vv-wave{flex:1;display:flex;align-items:center;gap:2px;margin:10px 0;cursor:pointer;min-height:0}
+.vvx .vv-audio .vv-wave i{flex:1;min-width:1px;border-radius:2px;background:rgba(255,255,255,.26);transition:background .15s}
+.vvx .vv-audio .vv-wave i.on{background:#9DB4FF}
+.vvx .vv-audio .vv-bot{display:flex;align-items:center;gap:12px}
+.vvx .vv-audio button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+.vvx .vv-audio button svg{width:18px;height:18px;fill:#0C1424}
+.vvx .vv-audio button:focus-visible{outline:2px solid #9DB4FF;outline-offset:3px}
+.vvx .vv-audio .vv-time{font-size:12px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+/* language fallback: the widget hides .ja/.ko inline until this file loads */
+.vvx[data-lang="ja"] .ja,.vvx[data-lang="ko"] .ko{display:revert}
+.vvx .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
