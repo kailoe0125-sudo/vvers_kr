@@ -3,7 +3,7 @@ src=open(os.path.join(os.path.dirname(__file__),'..','studio','index.html'),enco
 def sec(i):
     m=re.search(r'<section id="%s"[^>]*>\s*<div class="wrap">(.*?)</div>\s*</section>'%i,src,re.S); assert m,i; return m.group(1).strip()
 def L(en,ja,ko): return '<span class="en">%s</span><span class="ja">%s</span><span class="ko">%s</span>'%(en,ja,ko)
-V='3'
+V='4'
 CSS='https://kailoe0125-sudo.github.io/vvers_kr/site/vv.css?v='+V
 JS='https://kailoe0125-sudo.github.io/vvers_kr/site/vv.js?v='+V
 LANG='<div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="ja" aria-pressed="false">日本語</button><button type="button" data-set="ko" aria-pressed="false">한국어</button></div>'
@@ -16,7 +16,7 @@ def pagehead(label,h1,lead):
   <p class="lead">%s</p>
 </div></section>'''%(label,LANG,h1,lead)
 def closing(n):
-    return '''<section class="closing paper"><div class="wrap"><div class="row">
+    return '''<section class="closing paper"><div class="wrap"><div class="vrow">
   <div class="head" style="margin:0"><p class="label"><b>%s</b> · Contact</p><h2>%s</h2></div>
   <div class="cta"><a class="btn primary" href="/62">%s</a><a class="btn" href="mailto:vvers.main@gmail.com">vvers.main@gmail.com</a></div>
 </div></div></section>'''%(n,L('Tell us about your project','プロジェクトについてお聞かせください','어떤 프로젝트인지 들려주세요'),L('Start a project','相談する','문의하기'))
@@ -53,7 +53,7 @@ about+='''
   <div class="head"><p class="label"><b>02</b> · Approach</p><h2>%s</h2></div>
   %s
 </div></section>
-<section class="band"><div class="wrap"><div class="row">
+<section class="band"><div class="wrap"><div class="vrow">
   <div><p class="label">Our original IP</p><h2>Starlight Melody</h2><p class="lead">%s</p></div>
   <a class="btn onink" href="http://starlightmelody.imweb.me" target="_blank" rel="noopener">%s</a>
 </div></div></section>
