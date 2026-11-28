@@ -184,6 +184,12 @@
   }
 
   function start() {
+    /* The old /KR page only hosts the Korean episode board now: send list visits to the Korean home. */
+    if (page === 'kr' && html.getAttribute('data-slm-view') === 'list') {
+      keep('ko');
+      location.replace('/home?lang=ko' + (qs.get('preview_mode') ? '&preview_mode=' + qs.get('preview_mode') : ''));
+      return;
+    }
     placeSwitch();
     tidyNative();
     if (!page) return;
