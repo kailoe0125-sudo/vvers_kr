@@ -199,3 +199,6 @@
 /* language fallback: the widget hides .ja/.ko inline until this file loads */
 .vvx[data-lang="ja"] .ja,.vvx[data-lang="ko"] .ko{display:revert}
 .vvx .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* Japanese headings break at phrase boundaries where the browser supports it */
+.vvx[data-lang="ja"] h1,.vvx[data-lang="ja"] h2,.vvx[data-lang="ja"] h3{word-break:auto-phrase}
+.vvx[data-lang="ja"] .pagehead h1,.vvx[data-lang="ko"] .pagehead h1{max-width:24ch}
