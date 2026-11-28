@@ -89,10 +89,14 @@
           var title = (as[i].textContent || '').replace(/\s+/g, ' ').trim();
           var p = map[m[1]];
           if (!p) {
-            p = map[m[1]] = { idx: m[1], title: '', date: '', href: src.replace(/\/$/, '') + '/?bmode=view&idx=' + m[1] + '&t=board' };
+            p = map[m[1]] = { idx: m[1], title: '', date: '', cat: '', href: src.replace(/\/$/, '') + '/?bmode=view&idx=' + m[1] + '&t=board' };
             list.push(p);
           }
           if (title.length > p.title.length) p.title = title;
+          if (title && !p.cat && as[i].parentElement) {
+            var c = (as[i].parentElement.textContent || '').replace(/\s+/g, ' ').trim();
+            if (c !== title && c.indexOf(title) > 0) { c = c.slice(0, c.indexOf(title)).trim(); if (c && c.length <= 20) p.cat = c; }
+          }
           if (!p.date) {
             var el = as[i], hop = 0;
             while (el && hop < 5 && !p.date) {
@@ -126,7 +130,7 @@
         if (kind === 'news') {
           var lim = parseInt(box.getAttribute('data-limit') || '0', 10) || list.length;
           list.slice(0, lim).forEach(function (p) {
-            out += '<a class="slm-row slm-news" href="' + esc(p.href) + '">' + (p.date ? '<span class="slm-date">' + esc(p.date) + '</span>' : '') +
+            out += '<a class="slm-row slm-news" href="' + esc(p.href) + '">' + (p.date ? '<span class="slm-date">' + esc(p.date) + '</span>' : '') + (p.cat ? '<span class="slm-cat">' + esc(p.cat) + '</span>' : '') +
               '<span class="slm-title">' + esc(p.title) + '</span></a>';
           });
         } else {

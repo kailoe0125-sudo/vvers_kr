@@ -33,6 +33,7 @@ li.slm-switch-li{display:flex !important;align-items:center;padding:0 10px}
 .slm .slm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:18px 4px;border-bottom:1px solid #DCDDEA;text-decoration:none;min-height:44px}
 .slm .slm-row .slm-no{font:800 15px/1.4 'Montserrat',sans-serif;width:60px;flex:none}
 .slm .slm-row .slm-date{font:700 14px/1.4 'Montserrat',sans-serif;color:#4A4E73;flex:none}
+.slm .slm-row .slm-cat{font-size:12px;font-weight:700;line-height:1.4;background:#171A3A;color:#FFFFFF;border-radius:4px;padding:3px 10px;flex:none}
 .slm .slm-row .slm-title{flex:1 1 280px;font-size:18px;font-weight:500;min-width:0}
 .slm .slm-row.slm-news .slm-title{font-size:16px}
 .slm .slm-row:hover .slm-title{text-decoration:underline}
