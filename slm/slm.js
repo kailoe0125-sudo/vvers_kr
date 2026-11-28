@@ -9,7 +9,7 @@
   root.setAttribute('data-slm-on', '1');
 
   var BASE = window.SLM_BASE || 'https://kailoe0125-sudo.github.io/vvers_kr/slm/';
-  var V = '1';
+  var V = '2';
   var KEY = 'slm_lang';
   var page = root.getAttribute('data-page') || 'auto';
   if (page === 'auto') {
@@ -167,7 +167,7 @@
   function tidyNative() {
     var view = html.getAttribute('data-slm-view'), boards = document.querySelectorAll('.section_wrap .widget.board'), i;
     if (page === 'story' && view === 'list') {
-      for (i = 0; i < boards.length; i++) { var w = widgetOf(boards[i]); if (w) w.classList.add('slm-hidden'); }
+      for (i = 0; i < boards.length; i++) { var w = boards[i].closest('.section_wrap') || widgetOf(boards[i]); if (w && !w.contains(root)) w.classList.add('slm-hidden'); }
     }
     if (page === 'kr' && view === 'post') {
       var keepers = [], mine = widgetOf(root);

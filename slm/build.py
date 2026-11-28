@@ -184,7 +184,13 @@ def p_shop():
 ''' % (WRAP, CREAM, NAVY, YEL, NAVY, EN, LOGO, NAVY, t('ただいま準備中です。', '지금 준비 중입니다.'), MUTED,
        t('スターライトメロディの世界を、あなたのそばに。', '스타라이트멜로디의 세계를, 당신 곁에.'))
 
-PAGES = {'home': p_home, 'news': p_news, 'music': p_music, 'story': p_story, 'kr': p_kr, 'characters': p_characters, 'shop': p_shop, 'contact': lambda: ''}
+def p_contact():
+    return head('CONTACT', t('お問い合わせ', '문의')) + '''<section style="%s; padding: 28px 24px 12px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.9; color: %s">%s</p>
+</section>
+''' % (WRAP, NAVY, t('スターライトメロディへのご質問、お仕事のご相談、コラボレーションのご連絡はこちらからお願いいたします。', '스타라이트멜로디에 대한 질문, 업무 상담, 협업 연락은 이곳으로 보내 주세요.'))
+
+PAGES = {'home': p_home, 'news': p_news, 'music': p_music, 'story': p_story, 'kr': p_kr, 'characters': p_characters, 'shop': p_shop, 'contact': p_contact}
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
