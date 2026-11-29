@@ -121,6 +121,31 @@
     var m = String(title).replace(/^\s*\[[^\]]*\]\s*/, '').match(/^\s*EP\s*\.?\s*(\d+)\s*\.?\s*(.*)$/i);
     return m ? { no: parseInt(m[1], 10), name: m[2].trim() } : null;
   }
+  function linkTitle(a) {
+    var c = a.cloneNode(true), x = c.querySelectorAll('.icons, .addon-badge, em, i, img, svg');
+    for (var i = 0; i < x.length; i++) if (x[i].parentNode) x[i].parentNode.removeChild(x[i]);
+    return (c.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function ymd(d) { return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2); }
+  /* "2026-06-27" as written, or a relative time such as "2분전" / "3시간 전" / "5일 전" turned into a date */
+  function toDate(txt, absOnly) {
+    txt = String(txt || '');
+    var m = txt.match(/(20\d{2})[-.\/]\s?(\d{1,2})[-.\/]\s?(\d{1,2})/);
+    if (m) return m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2);
+    if (absOnly) return '';
+    var d = new Date(), r = txt.match(/(\d+)\s*(분|시간|일|주|개월|달|년|分|時間|日)\s*(전|前)/);
+    if (r) {
+      var n = parseInt(r[1], 10), u = r[2];
+      if (u === '분' || u === '分') d = new Date(d.getTime() - n * 6e4);
+      else if (u === '시간' || u === '時間') d = new Date(d.getTime() - n * 36e5);
+      else if (u === '일' || u === '日') d.setDate(d.getDate() - n);
+      else if (u === '주') d.setDate(d.getDate() - 7 * n);
+      else if (u === '개월' || u === '달') d.setMonth(d.getMonth() - n);
+      else d.setFullYear(d.getFullYear() - n);
+      return ymd(d);
+    }
+    return /방금|조금\s*전|たった今/.test(txt) ? ymd(d) : '';
+  }
   function posts(src) {
     if (!cache[src]) {
       cache[src] = fetch(withPreview(src)).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -129,7 +154,7 @@
         for (var i = 0; i < as.length; i++) {
           var m = (as[i].getAttribute('href') || '').match(/idx=(\d+)/);
           if (!m) continue;
-          var title = (as[i].textContent || '').replace(/\s+/g, ' ').trim();
+          var title = linkTitle(as[i]);
           var p = map[m[1]];
           if (!p) { p = map[m[1]] = { idx: m[1], title: '', date: '', cat: '' }; list.push(p); }
           if (title.length > p.title.length) p.title = title;
@@ -139,12 +164,12 @@
           }
           if (!p.date) {
             var el = as[i], hop = 0;
-            while (el && hop < 5 && !p.date) {
+            while (el && hop < 8 && !p.date) {
               var own = el.querySelectorAll ? el.querySelectorAll('a[href*="bmode=view"]') : [], ids = {};
               for (var k = 0; k < own.length; k++) { var mm = (own[k].getAttribute('href') || '').match(/idx=(\d+)/); if (mm) ids[mm[1]] = 1; }
               if (Object.keys(ids).length > 1) break;
-              var dm = (el.textContent || '').match(/(20\d{2})[-.\/]\s?(\d{1,2})[-.\/]\s?(\d{1,2})/);
-              if (dm) p.date = dm[1] + '.' + ('0' + dm[2]).slice(-2) + '.' + ('0' + dm[3]).slice(-2);
+              var dEl = el.querySelector ? el.querySelector('[class*="date"]') : null;
+              p.date = toDate(dEl ? dEl.textContent : '') || toDate((el.textContent || '').replace(title, ''), true);
               el = el.parentElement; hop++;
             }
           }
