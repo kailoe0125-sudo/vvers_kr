@@ -11,7 +11,7 @@
   root.setAttribute('data-slm-on', '1');
 
   var BASE = window.SLM_BASE || 'https://kailoe0125-sudo.github.io/vvers_kr/slm/';
-  var V = '4';
+  var V = '5';
   var KEY = 'slm_lang';
   var html = document.documentElement;
   var qs;

@@ -32,7 +32,8 @@ EP_JA = ['物語の始まり', 'サキ プロローグ', '都会の歌、運命�
 EP_KO = ['이야기의 시작', '사키 프롤로그', '도시의 노래, 운명의 만남', '연주되지 않은 기타', '운명의 실', '쑥스러운 첫 인사', '스타라이트 멜로디']
 
 # key, english name, ja reading, ko reading, age, position, image, soft bg, deep text, ja lines, ko lines
-# Fixes against the live page: さき -> サキ (katakana like the other names), カイ -> カイル, 카인 -> 카일.
+# Names follow the novel (EP.04, EP.07): real name カイン / 카인, stage name カイリ / 카일리.
+# Fixes against the old page: さき -> サキ (katakana like the other names), カイ -> カイン (the old page dropped the ン).
 CHARS = [
     ('HEENA', 'HEENA', 'ヒナ', '히나', '20', 'Guitar / Vocal / Piano', 'https://cdn.imweb.me/thumbnail/20260626/9fd45fda3e8f1.png', '#E6EEFD', '#1D4FB0',
      ['青い月明かりに包まれた村で育った、不思議な音の感覚を持つ少女。', 'ギターやピアノ、歌など、音に触れることを自然に愛している。', '夢の中で出会った少女の声に導かれ、人間界へと足を踏み入れる。',
@@ -44,7 +45,7 @@ CHARS = [
       '臆病だけれど逃げない、スターライトメロディのボーカル。'],
      ['작은 시골 마을에서 라디오에서 흘러나오는 노래에 기대어 자란 소녀.', '사람들 앞에 서는 건 서툴지만, 자신의 노래로 누군가의 마음을 조금이라도 비추고 싶어 한다.', '떨리는 목소리로 무대에 선 그날, 그녀의 운명은 조용히 움직이기 시작한다.',
       '겁은 많지만 도망치지 않는, 스타라이트 멜로디의 보컬.']),
-    ('KAILRI', 'KAIL (KAILRI)', 'カイル（カイリ）', '카일（카일리）', '21', 'Bass', 'https://cdn.imweb.me/thumbnail/20260627/019ad2a7845ab.png', '#FBE7E8', '#9C1F25',
+    ('KAILRI', 'KAIL (KAILRI)', 'カイン（カイリ）', '카인（카일리）', '21', 'Bass', 'https://cdn.imweb.me/thumbnail/20260627/019ad2a7845ab.png', '#FBE7E8', '#9C1F25',
      ['明るく自由な言葉で空気を変える、スターライトメロディのベース。', 'ギターもベースも弾きこなす実力派で、音楽のことになると誰よりも感覚が鋭い。', 'かつては有名バンド「Rock Glow」に所属していたが、ある出来事をきっかけにその場所を離れた。',
       '過去を軽く笑い飛ばしながらも、本当は誰よりも“楽しく音楽を続けること”を大切にしている。'],
      ['밝고 자유로운 말투로 분위기를 바꾸는, 스타라이트 멜로디의 베이스.', '기타와 베이스를 모두 다루는 실력파이며, 음악에 관해서는 누구보다 감각이 예리하다.', '과거에는 유명 밴드 ‘Rock Glow’에 소속되어 있었지만, 어떤 일을 계기로 그곳을 떠났다.',
