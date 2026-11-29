@@ -163,15 +163,17 @@
             if (c !== title && c.indexOf(title) > 0) { c = c.slice(0, c.indexOf(title)).trim(); if (c && c.length <= 20) p.cat = c; }
           }
           if (!p.date) {
-            var el = as[i], hop = 0;
+            var el = as[i], hop = 0, loose = '';
             while (el && hop < 8 && !p.date) {
               var own = el.querySelectorAll ? el.querySelectorAll('a[href*="bmode=view"]') : [], ids = {};
               for (var k = 0; k < own.length; k++) { var mm = (own[k].getAttribute('href') || '').match(/idx=(\d+)/); if (mm) ids[mm[1]] = 1; }
               if (Object.keys(ids).length > 1) break;
               var dEl = el.querySelector ? el.querySelector('[class*="date"]') : null;
-              p.date = toDate(dEl ? dEl.textContent : '') || toDate((el.textContent || '').replace(title, ''), true);
+              if (dEl) p.date = toDate(dEl.textContent);
+              if (!p.date) loose = loose || toDate((el.textContent || '').replace(title, ''), true);
               el = el.parentElement; hop++;
             }
+            if (!p.date && loose) p.date = loose;
           }
         }
         return list.filter(function (x) { return x.title; });
