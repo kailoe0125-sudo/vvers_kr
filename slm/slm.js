@@ -45,6 +45,26 @@
   html.setAttribute('data-slm-view', readId ? 'read' : (qs.get('bmode') === 'view' ? 'post' : 'list'));
   apply(lang);
 
+  /* ---- intro: the first time someone lands on HOME in a visit, the name fades in, then the page ---- */
+  (function () {
+    if (page !== 'home' || !document.body) return;
+    try { if (sessionStorage.getItem('slm_intro')) return; sessionStorage.setItem('slm_intro', '1'); } catch (e) { return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var o = document.createElement('div'), gone = false;
+    o.className = 'slm-intro';
+    o.innerHTML = '<span>STARLIGHT MELODY</span>';
+    document.body.appendChild(o);
+    window.__slmIntroAt = window.performance ? Math.round(performance.now()) : 0;
+    function leave() {
+      if (gone) return;
+      gone = true;
+      o.classList.add('slm-intro-out');
+      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 1100);
+    }
+    o.addEventListener('click', leave);
+    setTimeout(leave, 2300);
+  })();
+
   /* The old /KR page only hosts the Korean episode board now: send visits to the Korean home. */
   if (page === 'kr' && qs.get('bmode') !== 'view') {
     keep('ko');
