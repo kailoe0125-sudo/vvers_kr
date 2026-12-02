@@ -68,6 +68,36 @@
       });
     });
 
+    // One track on its own: WORKS?track=<audio file name, YouTube id or title> shows only that track, so a single piece can be sent as a link.
+    var raw=new URLSearchParams(location.search).get('track')||'';
+    if(raw){
+      var slug=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');};
+      var want=slug(raw), hit=null;
+      all('.vvx .track').forEach(function(t){
+        var m=t.querySelector('.media'); if(hit||!m) return;
+        var file=slug((m.getAttribute('data-audio')||'').split('/').pop().replace(/\.[a-z0-9]+$/i,''));
+        if((want&&(want===file||want===slug(m.getAttribute('data-title'))))||raw===m.getAttribute('data-yt')) hit=t;
+      });
+      var root=hit&&hit.closest('.vvx'), head=root&&root.querySelector('.pagehead');
+      if(head&&head.querySelector('h1')&&head.querySelector('.wrap')){
+        var sm=hit.querySelector('.media'), st=hit.querySelector('.t'), ss=hit.querySelector('.s'), lead=head.querySelector('.lead'), wrap=head.querySelector('.wrap');
+        var name=st?st.textContent:(sm.getAttribute('data-title')||'');
+        head.querySelector('h1').textContent=name;
+        if(lead) lead.innerHTML=ss?ss.innerHTML:'';
+        head.classList.add('solo'); if(sm.hasAttribute('data-audio')) head.classList.add('solo-audio');
+        wrap.appendChild(sm);
+        var more=document.createElement('div'); more.className='cta';
+        more.innerHTML='<a class="btn" href="'+location.pathname+'"><span class="en">Listen to more work</span><span class="ja">ほかの作品を聴く</span><span class="ko">다른 작업물 듣기</span></a>';
+        wrap.appendChild(more);
+        all('.vvx > section').forEach(function(x){
+          if(x===head) return;
+          if(x.classList.contains('closing')){var n=x.querySelector('.label b'); if(n) n.textContent='02';}
+          else x.parentNode.removeChild(x);
+        });
+        document.title=name+' | V_VERS';
+      }
+    }
+
     if(document.querySelector('.vvx .instagram-media')){
       if(window.instgrm&&window.instgrm.Embeds){window.instgrm.Embeds.process();}
       else{var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s);}

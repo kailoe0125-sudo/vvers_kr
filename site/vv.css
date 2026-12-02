@@ -202,3 +202,9 @@
 /* Japanese headings break at phrase boundaries where the browser supports it */
 .vvx[data-lang="ja"] h1,.vvx[data-lang="ja"] h2,.vvx[data-lang="ja"] h3{word-break:auto-phrase}
 .vvx[data-lang="ja"] .pagehead h1,.vvx[data-lang="ko"] .pagehead h1{max-width:24ch}
+
+/* one track on its own (WORKS?track=...) */
+.vvx .solo .media{margin-top:40px;max-width:860px}
+.vvx .solo-audio .media{aspect-ratio:5/2}
+.vvx .solo .cta{margin-top:32px}
+@media (max-width:640px){.vvx .solo-audio .media{aspect-ratio:16/9}}
